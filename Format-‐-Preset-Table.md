@@ -93,8 +93,8 @@ Region Entry Format:
 | 0x04 | u32 | 4 | Sample UID | UID of sample for drum. 0 or ~0 if link broken.|
 | 0x08 | s8 | 1 | Unity Key | Unity key for tuning of this drum region. | 4+ |
 | 0x09 | s8 | 1 | Fine Tune | Fine tune (in cents) for tuning of this drum region. | 4+ |
-| 0x0A | s8 | 1 | Min Note | Bottom note of region. | 4+ |
-| 0x0B | s8 | 1 | Max Note | Top note of region. | 4+ |
+| 0x0A | s8 | 1 | Min Note | Bottom note of region (MIDI, not perc slot). | 4+ |
+| 0x0B | s8 | 1 | Max Note | Top note of region (MIDI, not perc slot). | 4+ |
 
 String Table Entry Format:
 | Offset | Type | Size | Field Name | Description |
