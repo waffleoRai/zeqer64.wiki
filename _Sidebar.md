@@ -12,4 +12,8 @@
 * Ultra Seq (.buseq)
 
 ## N64 Sound
-Envelopes
+* Audio Overview
+* Enum Values & Meanings
+* V-ADPCM
+* Soundfonts & Sample Storage
+* Envelopes
