@@ -1,14 +1,23 @@
-[Home](www.github.com/waffleoRai/zeqer64/wiki/home)
-Usage Manual
-File Format Specifications
+# [Home](https://github.com/waffleoRai/zeqer64/wiki)
+## Usage Manual
+## File Format Specifications
 Wave Table
+
 Bank Table
+
 Preset Table
+
 Sequence Table
+
 Envelope Preset Table
+
 Audio Build (.abld)
+
 Ultra Wave (.buwav)
+
 Ultra Bank (.bubnk, .buwsd)
+
 Ultra Seq (.buseq)
-N64 Sound
+
+## N64 Sound
 Envelopes
