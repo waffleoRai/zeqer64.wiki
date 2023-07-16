@@ -75,6 +75,32 @@ Single drums generally cannot be used as-is directly in the game engine as they 
 | 0x0A | VLS 2x2 | Var | Enum Stem | (Moved to common, but can be found here in older versions) | 5 Only |
 
 ### Percussion Set
+The percussion set is stored in regions. This block also has its own string table so that each region can be given its own name and enum stem.
+
+| Offset | Type | Size | Field Name | Description | Versions |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | s8 | 1 | Region Count | Number of region records |
+| 0x01 | u8[3] | 3 | (Reserved) | Padding |
+| 0x04 | RegionEntry[n] | 12n | Region Data | Table of region records. |
+| Var | s32 | 4 | String Table Size | Size of the following string table, in bytes. | 4+ |
+
+Region Entry Format:
+| Offset | Type | Size | Field Name | Description | Versions |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | u8 | 1 | Release | Release time scaler. Higher value means shorter release, generally. See Envelopes page for more. |
+| 0x01 | s8 | 1 | Pan | Pan for drum to apply to region where this drum is assigned. |
+| 0x02 | s16 | 2 | Envelope Index | Index of envelope in above envelope table. -1 means broken link. |
+| 0x04 | u32 | 4 | Sample UID | UID of sample for drum. 0 or ~0 if link broken.|
+| 0x08 | s8 | 1 | Unity Key | Unity key for tuning of this drum region. | 4+ |
+| 0x09 | s8 | 1 | Fine Tune | Fine tune (in cents) for tuning of this drum region. | 4+ |
+| 0x0A | s8 | 1 | Min Note | Bottom note of region. | 4+ |
+| 0x0B | s8 | 1 | Max Note | Top note of region. | 4+ |
+
+String Table Entry Format:
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| Var | VLS 2x2 | Var | Enum Stem | String to be used as basis for macro name in decomp build compatible output (ASCII). |
+| Var | VLS 2x2 | Var | Name Stem | Name stem for region (UTF8). |
 
 ## Flags & Enums
 ### Preset Common Flags
