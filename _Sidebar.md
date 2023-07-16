@@ -1,4 +1,4 @@
-Home
+[Home](www.github.com/waffleoRai/zeqer64/wiki/home)
 Usage Manual
 File Format Specifications
 Wave Table
