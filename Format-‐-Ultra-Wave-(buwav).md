@@ -74,6 +74,8 @@ This chunk contains the audio data encoded however was specified in the META chu
 
 ## Enum Values
 ### Codecs
+On ROMs, ADP9 is predominately used while some smaller samples, usually SFX, are encoded with ADP5. No samples on ROM are stored as PCM, though the engine does appear to have code for handling it.
+
 | Value | ID | Description |
 | ----------- | ----------- | ----------- |
 | 0 | ADP9 | 4-bit ADPCM in 9-byte blocks containing 16 samples. |
