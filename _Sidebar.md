@@ -1,6 +1,7 @@
 # [Home](https://github.com/waffleoRai/zeqer64/wiki)
 ## Usage Manual
 * Importing ROMs
+* Importing Sound Samples
 
 ## File Format Specifications
 * [Wave Table](https://github.com/waffleoRai/zeqer64/wiki/Format-%E2%80%90-Wave-Table)
