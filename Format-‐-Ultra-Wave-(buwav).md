@@ -49,3 +49,36 @@ This chunk contains the ADPCM table, if required. An ADPCM table is required for
 | 0x08 | s32 | 4 | Order | Order of ADPCM table (ie. how many frames back needed to derive uncompressed value) |
 | 0x0C | s32 | 4 | Predictor Count | Number of predictor tables present |
 | 0x10 | s16[P][O][8] | O * P * 8 | Coefficient Table | Each "predictor table" can be thought of as a s16 table with order columns and 8 rows. |
+
+### LOOP Chunk
+This chunk contains the loop information in the same order as the N64 native structure. If this chunk is absent, assume the sample is a one-shot.
+
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Chunk ID | Identifier ("LOOP") |
+| 0x04 | u32 | 4 | Chunk Data Size | Size of data, in bytes, of the full chunk *after* this field. |
+| 0x08 | s32 | 4 | Loop Start | Frame index of loop start. |
+| 0x0C | s32 | 4 | Loop End | Frame index of loop start. |
+| 0x10 | s32 | 4 | Loop Count | Number of times loop should be played. -1 if infinite. 0 if one-shot. |
+| 0x14 | s32 | 4 | (Padding) | Alignment padding, or unknown. |
+| 0x18 | s16[16] | 32 | Loop State | PCM values of the 16 samples preceding loop point. Not present if one-shot. |
+
+### DATA Chunk
+This chunk contains the audio data encoded however was specified in the META chunk, or 16-bit PCM default.
+
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Chunk ID | Identifier ("DATA") |
+| 0x04 | u32 | 4 | Chunk Data Size | Size of data, in bytes, of the full chunk *after* this field. |
+| 0x08 | blob | Var | Audio Data | Audio data, padded to four bytes. |
+
+## Enum Values
+### Codecs
+| Value | ID | Description |
+| ----------- | ----------- | ----------- |
+| 0 | ADP9 | 4-bit ADPCM in 9-byte blocks containing 16 samples. |
+| 1 | PCM8 | 8-bit signed PCM |
+| 2 | MPCM | In-memory signed 16-bit PCM |
+| 3 | ADP5 | 2-bit ADPCM in 5-byte blocks containing 16 samples. |
+| 4 | RVRB | 16-bit signed PCM, reverb |
+| 5 | PCMS | 16-bit signed PCM |
