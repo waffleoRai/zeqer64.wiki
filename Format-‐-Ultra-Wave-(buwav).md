@@ -22,8 +22,10 @@ Header Size: `0x10`
 | 0x0C | u16 | 2 | Header Size | Full header size. Should always be `0x10`. |
 | 0x0E | u16 | 2 | Chunk Count | Total number of chunks after header |
 
-###META Chunk
+### META Chunk
 This chunk describes the metadata attached to the sample. It is technically optional as the fields may be recalculated or set to default values, but there's really no reason to not include it, especially since the codec is specified here.
+
+Channel count is not specified because UWAVs are always mono.
 
 | Offset | Type | Size | Field Name | Description | Version |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
@@ -34,3 +36,16 @@ This chunk describes the metadata attached to the sample. It is technically opti
 | 0x0D | s8 | 1 | Codec | Enum specifying codec used for audio data contained in this file. See below for values.  |
 | 0x0E | u16 | 2 | (Reserved) | Padding  | 1.1+ |
 | 0x10 | u32 | 4 | Base Sample Rate | Integer value in hz. Estimated from tuning value in soundfonts. |
+| 0x14 | u32 | 4 | Audio Data Size | Size in bytes of raw audio data. This is without any padding added to the end of the DATA chunk. |
+| 0x18 | s32 | 4 | Frame Count | Number of audio frames in audio data. |
+
+### ADPC Chunk
+This chunk contains the ADPCM table, if required. An ADPCM table is required for ADP9 and ADP5 codecs. To understand the table layout and meaning, see the V-ADPCM page.
+
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Chunk ID | Identifier ("ADPC") |
+| 0x04 | u32 | 4 | Chunk Data Size | Size of data, in bytes, of the full chunk *after* this field. |
+| 0x08 | s32 | 4 | Order | Order of ADPCM table (ie. how many frames back needed to derive uncompressed value) |
+| 0x0C | s32 | 4 | Predictor Count | Number of predictor tables present |
+| 0x10 | s16[P][O][8] | O * P * 8 | Coefficient Table | Each "predictor table" can be thought of as a s16 table with order columns and 8 rows. |
