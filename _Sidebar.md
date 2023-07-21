@@ -17,6 +17,6 @@
 ## N64 Sound
 * Audio Overview
 * Enum Values & Meanings
-* V-ADPCM
+* [V-ADPCM](https://github.com/waffleoRai/zeqer64/wiki/V%E2%80%90ADPCM)
 * Soundfonts & Sample Storage
 * Envelopes
