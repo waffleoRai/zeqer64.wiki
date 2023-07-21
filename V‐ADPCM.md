@@ -12,7 +12,7 @@ To decode ADPCM data, you will need the specific algorithm and will almost alway
 
 (I should probably draw up a quick diagram here)
 
-ADPCM compression encodings are very lossy, so it's not really recommended for anything where audio fidelity is important. Although other lossy audio codecs such as vorbis and mp3 exist and are generally better known to most computer users, ADPCM encoding audio does still pop up in modern games. (This is part of why I prefer to buy OSTs for games I like instead of just doing a rip myself. They are higher quality, mastered for casual listening instead of for background music, and the CDs look great on my shelf.)
+ADPCM compression encodings are very lossy, so it's not really recommended for anything where audio fidelity is important. Although other lossy audio codecs such as vorbis and mp3 exist and are generally better known to most computer users, ADPCM encoded audio does still pop up in modern games. (This is part of why I prefer to buy OSTs for games I like instead of just doing a rip myself. They are higher quality, mastered for casual listening instead of for background music, and the CDs look great on my shelf.)
 
 ## How does V-ADPCM work?
 
