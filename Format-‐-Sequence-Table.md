@@ -56,3 +56,18 @@ Header Size: `0x10`
 | 8 | Custom Seq | 4+ |
 | 9 | In OoT | 4+ |
 | 10 | In MM | 4+ |
+| 11 | (Reserved) |
+| 12-15 | Sequence Usage (See below) | 4+ |
+
+### Sequence Usage Types
+| Value | Description | Versions |
+| ----- | ----- | ----- |
+| 0 | Unset/Unknown | 4+ |
+| 1 | BGM (Standard) | 4+ |
+| 2 | BGM Program | 4+ |
+| 3 | BGM Piece | 4+ |
+| 4 | Jingle | 4+ |
+| 5 | Ocarina Song | 4+ |
+| 6 | Cutscene SFX | 4+ |
+| 7 | Ambient SFX | 4+ |
+| 8 | SFX Set | 4+ |
