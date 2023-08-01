@@ -58,7 +58,7 @@ This chunk contains the loop information in the same order as the N64 native str
 | 0x00 | char[4] | 4 | Chunk ID | Identifier ("LOOP") |
 | 0x04 | u32 | 4 | Chunk Data Size | Size of data, in bytes, of the full chunk *after* this field. |
 | 0x08 | s32 | 4 | Loop Start | Frame index of loop start. |
-| 0x0C | s32 | 4 | Loop End | Frame index of loop start. |
+| 0x0C | s32 | 4 | Loop End | Frame index of loop end. |
 | 0x10 | s32 | 4 | Loop Count | Number of times loop should be played. -1 if infinite. 0 if one-shot. |
 | 0x14 | s32 | 4 | (Padding) | Alignment padding, or unknown. |
 | 0x18 | s16[16] | 32 | Loop State | PCM values of the 16 samples preceding loop point. Not present if one-shot. |
