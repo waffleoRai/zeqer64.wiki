@@ -71,3 +71,4 @@ Header Size: `0x10`
 | 6 | Cutscene SFX | 4+ |
 | 7 | Ambient SFX | 4+ |
 | 8 | SFX Set | 4+ |
+| 9 | In-game Music (eg. Zora band practice) | 4+ |
