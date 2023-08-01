@@ -18,7 +18,7 @@ An audio build (.abld) binary file stores a ROM audio build specification. In ot
 | Var | SeqRec[n] | Var | Seq Record Table | Info about sequences to include. |
 | Var | s16 | 2 | Bank Count | Number of soundfont/soundbank slots used in build. |
 | Var | BankRec[n] | 8n | Bank Record Table | Info about fonts/banks to include. |
-| Var | s16 | 2 | Wave Archive Count | Number of wave archive/samplebank slots used in build. |
+| Var | s16 | 2 | Wave Archive Count | Number of wave archive/samplebank slots used in build. (Or samples, if injection) |
 | Var | WarcRec[n] | Var | Wave Archive Record Table | Info about wave archives/samplebanks to include. |
 
 ### Seq Record
