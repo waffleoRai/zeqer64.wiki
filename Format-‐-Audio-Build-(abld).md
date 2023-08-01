@@ -3,16 +3,17 @@ An audio build (.abld) binary file stores a ROM audio build specification. In ot
 
 **Byte Order:** Big-Endian
 
-**Current Version:** 1 (As of 2023/07/16)
+**Current Version:** 2 (As of 2023/08/01)
 
 ## Format
 ### File
-| Offset | Type | Size | Field Name | Description |
-| ----------- | ----------- | ----------- | ----------- | ----------- |
+| Offset | Type | Size | Field Name | Description | Versions |
+| ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | 0x00 | char[4] | 4 | Magic Number | Identifier ("aBld") |
 | 0x04 | u16 | 2 | Flags | Flags providing information about build. See below for specifics. |
 | 0x06 | s16 | 2 | Version | File type version |
 | 0x08 | VLS 2x2 | Var | Build Name | Display name of build (UTF8). |
+| Var | VLS 2x2 | Var | Base ROM ID | [Injections ONLY] Zeqer ID of target ROM (ASCII). | 2+ |
 | Var | s16 | 2 | Seq Count | Number of sequence slots used in build. |
 | Var | SeqRec[n] | Var | Seq Record Table | Info about sequences to include. |
 | Var | s16 | 2 | Bank Count | Number of soundfont/soundbank slots used in build. |
@@ -48,16 +49,42 @@ An audio build (.abld) binary file stores a ROM audio build specification. In ot
 | Var | s8 | 1 | Cache Policy | Cache policy override. |
 | Var | u32[n] | 4n | Sample UIDs | UIDs of sound samples to include in archive, in order. |
 
+### Seq Record (Injection)
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | u32 | 4 | Slot Index | Index of sequence slot to replace. |
+| 0x04 | u32 | 4 | UID | UID of sequence to include. |
+| 0x08 | s8 | 1 | Medium | Medium override. |
+| 0x09 | s8 | 1 | Cache Policy | Cache policy override. |
+| 0x0A | s16 | 2 | Bank Count | Number of linked soundbanks/soundfonts. |
+| 0x0C | u32[n] | 4n | Bank UIDs | UIDs of linked banks. |
+
+### Bank Record (Injection)
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | u32 | 4 | Slot Index | Index of bank/font slot to replace. |
+| 0x04 | u32 | 4 | UID | UID of bank/font to include. |
+| 0x08 | s8 | 1 | Medium | Medium override. |
+| 0x09 | s8 | 1 | Cache Policy | Cache policy override. |
+| 0x0A | s8 | 1 | Wave Archive 1 | Index within build of linked wave archive. |
+| 0x0B | s8 | 1 | Wave Archive 2 | Index within build of second linked wave archive, or -1 if not used. |
+
+### Wave Record (Injection)
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | u32 | 4 | UID | UID of wave to include. |
+
 \*If the top bit is set, then the archive slot is a reference to another archive. In this case, the structure should be read as if there were zero samples.
 
 ## Flags & Enums
 ### ABLD Header Flags
-| Bit(s) | Field |
-| ----- | ----- |
+| Bit(s) | Field | Versions |
+| ----- | ----- | ----- |
 | 15 | OoT Compatible? |
 | 14 | (Reserved) |
 | 13 - 12 | TV Type Enum |
-| 11 - 0 | (Reserved) |
+| 11 - 1 | (Reserved) |
+| 0 | Injection? | 2+ |
 
 ### TV Type Enum
 | Value | Name |
