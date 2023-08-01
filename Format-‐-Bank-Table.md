@@ -3,7 +3,7 @@ The bank (or font) table stores metadata for soundbanks/soundfonts in workspace.
 
 **Byte Order:** Big-Endian
 
-**Current Version:** 3 (As of 2023/07/16)
+**Current Version:** 4 (As of 2023/07/31)
 
 ## File Format
 ### Header
@@ -19,7 +19,7 @@ Header Size: `0x10`
 | Offset | Type | Size | Field Name | Description | Versions |
 | ----------- | ----------- | ----------- | ----------- | ----------- | ----------- |
 | 0x00 | u32 | 4 | UID | Bank/font instance ID. Should be unique for all banks.* |
-| 0x04 | u32 | 4 | Flags | (Reserved) |
+| 0x04 | u32 | 4 | Flags | Flags for marking usage information (see below) |
 | 0x08 | u8[16] | 16 | MD5 | MD5 sum of font data at last save (with sample links using UIDs, not offsets) |
 | 0x18 | s8 | 1 | Instrument Count | Number of standard instrument slots in output font. |
 | 0x19 | s8 | 1 | Percussion Count | Number of percussion slots in output font. |
@@ -35,3 +35,10 @@ Header Size: `0x10`
 | Var | VLS 2x2 | Var | Enum Stem | String to be used as basis for macro name in decomp build compatible output (ASCII). | 3+ |
 
 \* UIDs of `0x00000000` (0) and `0xFFFFFFFF` (-1 signed) denote an empty UID field.
+
+## Flags
+| Bit| Field | Versions |
+| ----------- | ----------- | ----------- |
+| 0 | Is Custom | 4+ |
+| 1 | In OoT | 4+ |
+| 2 | In MM | 4+ |
