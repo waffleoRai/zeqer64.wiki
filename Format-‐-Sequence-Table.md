@@ -3,7 +3,7 @@ This table is used to store metadata about sequences in the workspace. There is 
 
 **Byte Order:** Big-Endian
 
-**Current Version:** 3 (As of 2023/07/16)
+**Current Version:** 4 (As of 2023/07/31)
 
 ## File Format
 ### Header
@@ -51,4 +51,8 @@ Header Size: `0x10`
 | Bit(s) | Field | Versions |
 | ----- | ----- | ----- |
 | 0 | Multiple associated banks? |
-| 1 | Program seq stored in project file? | Planned for V4 |
+| 1 | Program seq stored in project file? | 4+ |
+| 2-7 | (Reserved) |
+| 8 | Custom Seq | 4+ |
+| 9 | In OoT | 4+ |
+| 10 | In MM | 4+ |
