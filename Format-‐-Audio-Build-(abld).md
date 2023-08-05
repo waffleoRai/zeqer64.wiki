@@ -3,7 +3,7 @@ An audio build (.abld) binary file stores a ROM audio build specification. In ot
 
 **Byte Order:** Big-Endian
 
-**Current Version:** 2 (As of 2023/08/01)
+**Current Version:** 2 (As of 2023/08/05)
 
 ## Format
 ### File
@@ -12,7 +12,9 @@ An audio build (.abld) binary file stores a ROM audio build specification. In ot
 | 0x00 | char[4] | 4 | Magic Number | Identifier ("aBld") |
 | 0x04 | u16 | 2 | Flags | Flags providing information about build. See below for specifics. |
 | 0x06 | s16 | 2 | Version | File type version |
-| 0x08 | VLS 2x2 | Var | Build Name | Display name of build (UTF8). |
+| 0x08 | u64 | 8 | Date Created | Timestamp of build creation (Epoch seconds) | 2+ |
+| 0x10 | u64 | 8 | Date Modified | Timestamp of last modification (Epoch seconds) | 2+ |
+| 0x18 | VLS 2x2 | Var | Build Name | Display name of build (UTF8). | Offset at 0x08 for version 1 |
 | Var | VLS 2x2 | Var | Base ROM ID | [Injections ONLY] Zeqer ID of target ROM (ASCII). | 2+ |
 | Var | s16 | 2 | Seq Count | Number of sequence slots used in build. |
 | Var | SeqRec[n] | Var | Seq Record Table | Info about sequences to include. |
