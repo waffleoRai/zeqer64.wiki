@@ -120,3 +120,60 @@ Like LABL, the strings are stored one after another and meant to be read seriall
 | 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("PENM") |
 | 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
 | 0x08 | VLS 2x2 [64] | VAR | String Data | Enum strings for each percussion slot. |
+
+## File Format (buwsd)
+### Header
+Header Size: `0x10`
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Identifier ("UWSD") |
+| 0x04 | u16 | 2 | Byte-Order Mark | Should be `0xFEFF` for Big-Endian |
+| 0x06 | s8 | 1 | Major Version | Major version ID of file |
+| 0x07 | s8 | 1 | Minor Version | Minor version ID of file |
+| 0x08 | u32 | 4 | File Size | This is the size of the total file, including the full header. |
+| 0x0C | s16 | 2 | Header Size | This is the size of the full header. |
+| 0x0E | s16 | 2 | Chunk Count | Number of chunks in this file, after the header. |
+
+### META Chunk
+WSD collection metadata. Will usually be redundant to main bank's.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("META") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | u32 | 4 | UID | UID of soundfont/soundbank or wsd collection itself. 0 if field empty. |
+| 0x0C | u8 | 1 | Reference Flags | Flags describing how wave references are stored. (See below) |
+| 0x0D | u8 | 1 | Wave Arc Count | Number of linked wave archives. 0 if these are not noted. |
+| 0x0E | s8[n] | VAR | Wave Arc Indices | Indices of linked wave archives. |
+| VAR | u8[] | 4 - (4%n) | (Padding) | Padding to multiple of 4 bytes. |
+
+### DATA Chunk
+Sound effect slot assignments, samples, and tuning.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("DATA") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | s32 | 4 | SFX Count | Number of SFX slot records following this field. |
+| 0x0C | SFXEntry[n] | 8n | SFX Table| SFX articulation data table. |
+
+### SFX Articulation Data Entry (SFXEntry)
+Sound effect slot assignments, samples, and tuning.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | u32 | 4 | Wave Reference | Reference to sample wave attached to this SFX slot. 0 if unused. |
+| 0x04 | f32 | 4 | Tuning | Playback speed for sample (at note correlating to this slot). 0 if unused. |
+
+### ENUM Chunk
+SFX slot enum labels. This is for recomp outputs. Enum names assigned to each slot present in the DATA chunk.
+
+Like the string chunks in UBNK, the strings are stored one after another and meant to be read serially. 
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("ENUM") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | VLS 2x2 [n] | VAR | String Data | Enum strings for each SFX slot. |
+
+## Flags & Enums
+### Wave Reference Flags
+| Bit | Description |
+| ----------- | ----------- |
+| 0 | If set, wave sample reference fields are wave GUIDs. |
