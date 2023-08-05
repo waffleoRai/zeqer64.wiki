@@ -10,7 +10,7 @@
 * [Sequence Table](https://github.com/waffleoRai/zeqer64/wiki/Format-%E2%80%90-Sequence-Table)
 * [Audio Build (.abld)](https://github.com/waffleoRai/zeqer64/wiki/Format-%E2%80%90-Audio-Build-(abld))
 * [Ultra Wave (.buwav)](https://github.com/waffleoRai/zeqer64/wiki/Format-%E2%80%90-Ultra-Wave-(buwav))
-* Ultra Bank (.bubnk, .buwsd)
+* [Ultra Bank (.bubnk, .buwsd)](https://github.com/waffleoRai/zeqer64/wiki/Format-%E2%80%90-Ultra-Bank-(bubnk,-buwsd))
 * Ultra Seq (.buseq)
 * Miscellaneous
 
