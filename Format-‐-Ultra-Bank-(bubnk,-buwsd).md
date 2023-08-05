@@ -69,3 +69,54 @@ Articulation data for standard instruments. A Z64 soundbank has 126 standard ins
 | 0x14 | f32 | 4 | Main Region Tune | Main region tuning (playback speed at middle C). |
 | 0x18 | u32 | 4 | High Region Wave | Reference to sample to use for high region. Set to 0 if unused. |
 | 0x1C | f32 | 4 | High Region Tune | High region tuning (playback speed at middle C). Set to 0 if unused. |
+
+### PERC Chunk
+Articulation data for percussion program, if present. Percussion is always assigned to program 127.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("PERC") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | s32 | 4 | Region Count | Number of percussion regions (set of adjacent notes with same base articulation data). |
+| 0x0C | PercEntry[n] | 12n | Region Data | Percussion region table. |
+
+### Percussion Region Record (PercEntry) - Version 2.1+
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | u8 | 1 | Release | Index into table of release times. Generally, a higher value means a shorter release. |
+| 0x01 | s8 | 1 | Pan | Pan of drum region. May be overridden by sequence during playback. |
+| 0x02 | s8 | 1 | Region Bottom | Percussion slot index (NOT MIDI note) of lowest note in region (inclusive). |
+| 0x03 | s8 | 1 | Region Top | Percussion slot index (NOT MIDI note) of highest note in region (inclusive). |
+| 0x04 | u32 | 4 | Wave Reference | Reference to sample wave for this region. |
+| 0x08 | s8 | 1 | Unity Key | MIDI note where sample is played back at native sample rate. |
+| 0x09 | s8 | 1 | Fine Tune | Fine tune, in cents. |
+| 0x0A | s16 | 2 | Envelope Index | Index in ENVL chunk of envelope used for this region. -1 if unset. |
+
+### LABL Chunk
+Display names for individual instruments and percussion regions. For user friendliness - not used by N64.
+
+The names are stored together with no pointer table. The chunk is meant to be read serially. It is ordered first by unique instrument, in the order the instrument data chunk appears in the INST block, then by percussion region, again in order of appearance in the PERC block.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("LABL") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | VLS 2x2 [n] | VAR | String Data | Strings assigned to each unique instrument and perc region. One after another. |
+
+### IENM Chunk
+Instrument enum labels. This is for recomp outputs. Enum names assigned to each of the 126 instrument slots.
+
+Like LABL, the strings are stored one after another and meant to be read serially. There will always be 126 string slots, even if a program is unused.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("IENM") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | VLS 2x2 [126] | VAR | String Data | Enum strings for each program slot. |
+
+### PENM Chunk
+Percussion enum labels. This is for recomp outputs. Enum names assigned to each of the 64 percussion slots.
+
+Like LABL, the strings are stored one after another and meant to be read serially. There will always be 64 string slots, even if a program is unused.
+| Offset | Type | Size | Field Name | Description |
+| ----------- | ----------- | ----------- | ----------- | ----------- |
+| 0x00 | char[4] | 4 | Magic Number | Chunk Identifier ("PENM") |
+| 0x04 | u32 | 4 | Chunk Size | Size of chunk in bytes, after this field. |
+| 0x08 | VLS 2x2 [64] | VAR | String Data | Enum strings for each percussion slot. |
