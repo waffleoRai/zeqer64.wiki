@@ -2,8 +2,8 @@
 | Value(s) | Mnemonic (zeldaret) | Mnemonic (seq64) | Size | Parameters | Description |
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | `00 - 3f` | notedvg | notedvg | 4-5 | [Cmd] Note <br/> [VLQ] _Time (ticks)_ <br/> [1] Velocity <br/> [1] _Gate_ | **Play Note (NTVG):** Note specified by command byte. |
-| `40 - 7f` | | notedv | 3-4 | [Cmd] Note <br/> [VLQ] _Time (ticks)_ <br/> [1] Velocity | **Play Note (NTV):** Note specified by `command byte - 0x40`. Gate parameter takes on value of previous note.|
-| `80 - bf` | | notevg | 3 | [Cmd] Note <br/> [1] Velocity <br/> [1] _Gate_ | **Play Note (NVG):** Note specified by `command byte - 0x80`. Time parameter takes on value of previous note.|
+| `40 - 7f` | notedv | notedv | 3-4 | [Cmd] Note <br/> [VLQ] _Time (ticks)_ <br/> [1] Velocity | **Play Note (NTV):** Note specified by `command byte - 0x40`. Gate parameter takes on value of previous note.|
+| `80 - bf` | notevg | notevg | 3 | [Cmd] Note <br/> [1] Velocity <br/> [1] _Gate_ | **Play Note (NVG):** Note specified by `command byte - 0x80`. Time parameter takes on value of previous note.|
 | `c0` | ldelay | ldelay | 2-3 | [VLQ] _Time (ticks)_ | **Layer delay.** Rest (This voice is silent for arg ticks) |
 | `c1` | shortvel | shortvel | 2 | [1] Value | **Set short velocity:** Sets velocity for subsequent "short notes"  |
 | `c2` | transpose | ltp | 2 | [1] Semitones | **Layer transpose.** Sets transposition of layer in semitones. Used for hitting notes outside main range.|
