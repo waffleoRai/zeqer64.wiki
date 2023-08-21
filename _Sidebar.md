@@ -23,5 +23,5 @@
 * [Z64 MML](https://github.com/waffleoRai/zeqer64/wiki/Z64-Music-Macro-Language)
   * [Commands - Control](https://github.com/waffleoRai/zeqer64/wiki/MML-Commands-%E2%80%90-Control)
   * [Commands - Sequence](https://github.com/waffleoRai/zeqer64/wiki/MML-Commands-%E2%80%90-Sequence)
-  * [Commands - Channel](https://github.com/waffleoRai/zeqer64/wiki/MML-Commands-%E2%80%90-Control)
+  * [Commands - Channel](https://github.com/waffleoRai/zeqer64/wiki/MML-Commands-%E2%80%90-Channel)
   * [Commands - Layer](https://github.com/waffleoRai/zeqer64/wiki/MML-Commands-%E2%80%90-Control)
