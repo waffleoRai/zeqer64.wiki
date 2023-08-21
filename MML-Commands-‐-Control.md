@@ -1,7 +1,7 @@
 | Value(s) | Mnemonic (zeldaret) | Mnemonic (seq64) | Size | Parameters | Description |
 | ----- | ----- | ----- | ----- | ----- | ----- |
-| `f0` | | unreservenotes | 1 | - |  |
-| `f1` | | reservenotes | 2 | [1] Count |  |
+| `f0` | freenotelist | unreservenotes | 1 | - |  |
+| `f1` | allocnotelist | reservenotes | 2 | [1] Count |  |
 | `f2` | rbltz | rbltz | 2 | [1] Offset | **Branch if less than zero relative.** Jump to address param bytes from the address of the byte before this command if `Q < 0` |
 | `f3` | rbeqz | rbeqz | 2 | [1] Offset | **Branch if equal to zero relative.** Jump to target if `Q == 0` |
 | `f4` | rjump | rjump| 2 | [1] Offset | **Jump relative** unconditionally. |
