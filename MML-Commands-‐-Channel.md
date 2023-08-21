@@ -25,7 +25,7 @@
 | `b8` | rand | rand | 2 | [1] Maximum | |
 | `b9` | randvel | velrand | 2 | [1] Amount | |
 | `ba` | randgate | gaterand | 2 | [1] Amount | |
-| `bb` | unkbb | (unk_BB) | 4 | [1] (Unknown) <br/> [2] (Unknown)| |
+| `bb` | unkbb | chorus | 4 | [1] (Unknown) <br/> [2] (Unknown)| |
 | `bc` | ptradd | addp | 3 | [2] Immediate | |
 | `bd` | randptr | randaddp | 3 | [1] Maximum <br/> [2] Immediate | |
 | `c1` | instr | instr | 2 | [1] Program ID | |
@@ -45,7 +45,7 @@
 | `cf` | stptrtoseq | stps | 3 | [2] _Address_ | |
 | `d0` | effects | stereoheadseteffects | 2 | [1] Value | |
 | `d1` | notealloc | noteallocpolicy | 2 | [1] _Bitmask_ | |
-| `d2` | sustain | sustain | 2 | [1] Level | |
+| `d2` | sustain | relsustain | 2 | [1] Level | |
 | `d3` | bend | pitchbend | 2 | [1] Amount | |
 | `d4` | reverb | reverb | 2 | [1] Level | |
 | `d7` | vibfreq | vibfreq | 2 | [1] Value | |
