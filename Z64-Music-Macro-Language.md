@@ -18,6 +18,14 @@ Unsigned parameters are listed in italics.
 | `f5` | | bgez | 3 | [2] _Address_ |  |
 | `f6` | | break | 1 | - | |
 | `f7` | | loopend| 1 | - | |
+| `f8` | | loop | 2 | [1] Loop Count |  |
+| `f9` | | bltz | 3 | [2] _Address_ |  |
+| `fa` | | beqz | 3 | [2] _Address_ | |
+| `fb` | | jump | 3 | [2] _Address_ | |
+| `fc` | | call | 3 | [2] _Address_ |  |
+| `fd` | | delay | 2-3 | [VLQ] Time (ticks) |  |
+| `fe` | | yield | 1 | - | |
+| `ff` | | end | 1 | - | |
 
 ## Sequence Context
 
