@@ -1,5 +1,5 @@
 # Audio Specs Table
-This is from OoT Debug (see `audio_init_params.c` for data, `z64audio.c` for struct def) (note: link to zeldaret repo).
+This is from OoT Debug (see `audio_init_params.c` for data, `z64audio.h` for struct def) (note: link to zeldaret repo).
 
 ## General
 ### OoT (PAL Debug)
