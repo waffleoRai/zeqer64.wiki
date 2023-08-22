@@ -14,9 +14,32 @@ In Ocarina of Time, the audio update frequency is **180Hz for NTSC** (3 per vsyn
 
 Although the sequence resolution appears to be fixed at 48 tpqn (ticks per quarter note), the playback tempo is of course variable. So, tick length is entirely dependent upon the current playback state. Of course, the audio engine cannot update on the tick interval of every active sequence player, so it just calculates ticks passed at each update and determines whether it should advance a tick or not. At most musical tempos, ticks will be less frequent than updates (at 120 bpm w/ 48 tpqn, you get a tick rate of 96Hz). Thus I am not sure if the engine starts bugging out when the tick rate is *faster* than the audio update rate (ie. may need to advance more than 1 tick per update). 
 
-The tempo in bpm that would yield a tick rate 180Hz is 225. 
+The tempo in bpm that would yield a tick rate 180Hz is 225. Though the parameter for the tempo command can go up to 255 bpm (being an unsigned byte), I would strongly advise not exceeding 225 to maintain compatibility with both NTSC and PAL (unless you are testing).
 
+(However if you have tried it and gotten it to work okay, please let me know and I will update this section!)
+
+I have also had issues with rapid note playback within a single layer. Notes were 12 ticks per (string of 16th notes) at around 150 bpm. Sequence played fine in overworld, but opening the menu crashed the game. I still have not figured out why, but my best guess is that it has to do with the change in graphics frame rate between the menu and game.
+
+**TLDR**
+* Do not exceed 225 bpm in tempo for a sequence
+* Be careful with rapid notes
 
 ## Voice Limits
+
+Most digital synthesizers have a limit on the number of "voices" (simultaneous notes, audio streams) that can be active at a time. The PlayStation 1 SPU for example has 24 hardware voices. The Nintendo 64, however, does not have an SPU. It can utilize its RSP for audio signal processing, but the audio work area, heap, output buffer, and voice channels are all defined by software and chunked out of general use RDRAM. 
+
+Fortunately, and also unfortunately, this means that the number of total voices available for audio playback is variable depending upon the `AudioSpec` settings last used to refresh the audio heap. There is a default setting, but I think scenes can set their own set of specs - meaning that some areas of the game have more audio resources than others.
+
+Ocarina of Time allocates 16 - 28 total voices (most often 24). You could, of course, customize this for a recomp to create spec sets with more voices available. Again however, remember that memory is very tight. In spec sets where 28 voices are allocated, only 3 sequence players are available instead of the usual 4. 
+
+So, you need to make sure that your custom sequence does not have too many voices active simultaneously across all channels. Remember that some voices should stay free for SFX and ambient sounds too (though I believe if the audio engine runs out of voices, it will just mute lower priority layers until it has voice slots available again). My attempts at voice tracking have indicated that 18 is the highest number of voices an overworld BGM sequence has is 18 in Majora's Mask and 17 in Ocarina of Time. Shoot for that as your maximum.
+
+Also keep track of how many simultaneous notes are playing on a channel. A channel has up to 4 layers (ie. voices)(see `SequenceChannel.layers`). Oddly, there are sequences (even in OoT) that use layers with indices of 4+ and the MML appears to accommodate up to 8 per channel. I am not sure how these fifth through eighth layers are stored or used during playback as the struct only has space for 4 layer pointers? 
+
+In any case, it's probably a good idea to not use more than 4 layers per channel unless you know what you are doing.
+
+**TLDR**
+* Don't use more than about 17 simultaneous voices at any time across the entire sequence
+* Don't use more than 4 simultaneous voices per channel
 
 ## Size Limits
