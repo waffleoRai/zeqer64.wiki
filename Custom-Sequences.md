@@ -1,5 +1,20 @@
 # Overview
+
 # Import
+
+## Medium
+
+## Cache Policy
+
+Soundfont and sequence data need to be loaded into memory for use. Loaded samples, soundfonts, and sequences are cached under one of three categories (from longest to shortest longevity): permanent, persistent, or temporary. The permanent cache is mostly for sound effects - audio that is used so frequently that it makes no sense to constantly be loading and unloading it. The temporary cache is short-term, used mostly for audio needed in that immediate scene (including BGM). The persistent cache is presumably for audio that is meant to persist between scenes, but isn't so frequently used that it needs to be kept in permanent cache.
+
+General rules of thumb for sequences:
+* BGM is almost always temporary (the only exception I see on a quick scan is Kaepora Gaebora's Theme, which is persistent. I think there's a joke there, but I cannot fathom what it would be.)
+* Ocarina songs are usually persistent
+* Fanfares are usually persistent, though some lesser used or larger ones are temporary
+* Primary SFX program is permanent
+* Cutscene SFX sequences and ambient SFX are temporary
+
 # Safety Checks
 Theoretically, our modern tools can import just about any properly formatted MML script or MIDI and convert/assemble it to a valid Nintendo 64 sound sequence. *However* whether it will actually play back in game (especially on original hardware), crash it, or brick your console entirely (?) is a completely different matter.
 
@@ -44,6 +59,23 @@ In any case, it's probably a good idea to not use more than 4 layers per channel
 
 ## Size Limits
 
-Soundfont and sequence data need to be loaded into memory for use. Loaded samples, soundfonts, and sequences are cached under one of three categories (from longest to shortest longevity): permanent, persistent, or temporary. The permanent cache is mostly for sound effects - audio that is used so frequently that it makes no sense to constantly be loading and unloading it. The temporary cache is short-term, used mostly for audio needed in that immediate scene (including BGM). The persistent cache is presumably for audio that is meant to persist between scenes, but isn't so frequently used that it needs to be kept in permanent cache.
+Audio spec settings (which may be scene dependent) determine the size of the temporary and persistent caches. The size of the permanent cache is hardcoded to the size of the sound effects files it wants to load (see `session_config.c`).
 
-Audio spec settings (which may be scene dependent) determine the size of each of these caches.
+Obviously, you need to make sure that your sequences and fonts *fit* into their target cache. For the majority of configurations, the size of the caches is as follows:
+
+```
+Soundfont (Persistent): ~3kb
+Soundfont (Temporary): ~10kb
+Sequence (Persistent): Just under 2kb
+Sequence (Temporary): ~14kb
+```
+
+Pretty much no BGM sequence is going to fit in the typical persistent cache, though some BGM soundfonts *might*. 
+
+Because the main sound effect programs and soundfonts are in the permanent cache, you probably don't have to worry about sharing temporary cache with them. However, the program sequence and soundfont for environmental ambient sounds are loaded into temporary cache. So, if you want to use the environmental sounds program (rain, critters, thunder, etc.) or font at the same time as your BGM, you need to account for their chunky sizes too.
+
+**TLDR**
+* Don't use multiple fonts for a sequence unless for some reason you really need to.
+* Keep soundfonts as small as possible so that they don't take up much memory when loaded.
+* Don't let your sequence files get too large.
+
