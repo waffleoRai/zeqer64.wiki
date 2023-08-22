@@ -2,6 +2,7 @@
 This is from OoT Debug (see `audio_init_params.c` for data, `z64audio.c` for struct def) (note: link to zeldaret repo).
 
 ## General
+### OoT (PAL Debug)
 | Setting | Sample Rate | Voices | Players | Reverb Count | Rvb Settings Index | 
 | ----- | ----- | ----- | ----- | ----- | ----- |
 | Default | 32000 | 24 | 4 | 2 | 0 |
@@ -24,26 +25,7 @@ This is from OoT Debug (see `audio_init_params.c` for data, `z64audio.c` for str
 | (unk 17) | 32000 | 24 | 4 | 2 | 2 |
 
 ## Sample Buffer Sizes
-| Setting | DMA (Short) |  DMA (Long) | WArc (Persist) | WArc (Temp) | Samples (Persist) | Samples (Temp) |
-| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| Default | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 01) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 02) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 03) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 04) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 05) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 06) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 07) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 08) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 09) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 10) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 11) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 12) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 13) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 14) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 15) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 16) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
-| (unk 17) | `0x300` (768 bytes) | `0x200` (512 bytes) | 0 | 0 | 0 | 0 |
+In OoT (PAL Debug), the short term DMA buffer is always `0x300` (768 bytes) and the long term DMA buffer is `0x200` (512 bytes). Buffers for holding full samplebanks/wave archives and full samples are apparently not allocated.
 
 ## Font/Seq Buffer Sizes
 | Setting | Seq (Persist) | Seq (Temp) | Font (Persist) | Font (Temp)
