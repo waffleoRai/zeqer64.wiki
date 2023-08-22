@@ -43,3 +43,7 @@ In any case, it's probably a good idea to not use more than 4 layers per channel
 * Don't use more than 4 simultaneous voices per channel
 
 ## Size Limits
+
+Soundfont and sequence data need to be loaded into memory for use. Loaded samples, soundfonts, and sequences are cached under one of three categories (from longest to shortest longevity): permanent, persistent, or temporary. The permanent cache is mostly for sound effects - audio that is used so frequently that it makes no sense to constantly be loading and unloading it. The temporary cache is short-term, used mostly for audio needed in that immediate scene (including BGM). The persistent cache is presumably for audio that is meant to persist between scenes, but isn't so frequently used that it needs to be kept in permanent cache.
+
+Audio spec settings (which may be scene dependent) determine the size of each of these caches.
