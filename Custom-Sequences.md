@@ -29,7 +29,7 @@ In Ocarina of Time, the audio update frequency is **180Hz for NTSC** (3 per vsyn
 
 Although the sequence resolution appears to be fixed at 48 tpqn (ticks per quarter note), the playback tempo is of course variable. So, tick length is entirely dependent upon the current playback state. Of course, the audio engine cannot update on the tick interval of every active sequence player, so it just calculates ticks passed at each update and determines whether it should advance a tick or not. At most musical tempos, ticks will be less frequent than updates (at 120 bpm w/ 48 tpqn, you get a tick rate of 96Hz). Thus I am not sure if the engine starts bugging out when the tick rate is *faster* than the audio update rate (ie. may need to advance more than 1 tick per update). 
 
-The tempo in bpm that would yield a tick rate 180Hz is 225. Though the parameter for the tempo command can go up to 255 bpm (being an unsigned byte), I would strongly advise not exceeding 225 to maintain compatibility with both NTSC and PAL (unless you are testing).
+The tempo in bpm that would yield a tick rate of 180Hz is 225. Though the parameter for the tempo command can go up to 255 bpm (being an unsigned byte), I would strongly advise not exceeding 225 to maintain compatibility with both NTSC and PAL (unless you are testing).
 
 (However if you have tried it and gotten it to work okay, please let me know and I will update this section!)
 
